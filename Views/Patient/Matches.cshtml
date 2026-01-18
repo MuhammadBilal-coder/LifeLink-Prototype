@@ -1,0 +1,53 @@
+﻿@model List<LifeLinkPrototype.Models.Donor>
+@{
+    Layout = "_Layout";
+    var req = ViewBag.Request as LifeLinkPrototype.Models.BloodRequest;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Matched Donors</h4>
+        <div class="text-muted">Request #@req?.Id • @req?.BloodGroup • @req?.City</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Dashboard">Back</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="alert alert-info">
+            Demo matching: blood group + city, verified donors are ranked first.
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Donor</th>
+                        <th>Blood</th>
+                        <th>City</th>
+                        <th>Verified</th>
+                        <th>Available</th>
+                        <th>Last Donation</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@d.FullName</td>
+                        <td><span class="badge bg-dark">@d.BloodGroup</span></td>
+                        <td>@d.City</td>
+                        <td>@(d.Verified ? "✅" : "⚠️")</td>
+                        <td>@(d.Available ? "✅" : "❌")</td>
+                        <td>@d.LastDonationDaysAgo days ago</td>
+                        <td><span class="badge bg-light text-dark">@d.PhoneMasked</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="small text-muted">Real app me “Request Invite / Notify” buttons hon ge — yahan demo list show kar rahe.</div>
+    </div>
+</div>

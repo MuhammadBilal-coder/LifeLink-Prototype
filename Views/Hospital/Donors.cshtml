@@ -1,0 +1,51 @@
+﻿@model List<LifeLinkPrototype.Models.Donor>
+@{
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Donor Verification</h4>
+        <div class="text-muted">Approve/verify donors for safety & trust (demo)</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Dashboard">Back</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Donor</th>
+                        <th>Blood</th>
+                        <th>City</th>
+                        <th>Verified</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@d.FullName</td>
+                        <td><span class="badge bg-dark">@d.BloodGroup</span></td>
+                        <td>@d.City</td>
+                        <td>@(d.Verified ? "✅ Verified" : "⚠️ Unverified")</td>
+                        <td class="text-end">
+                            @if (!d.Verified)
+                            {
+                                <a class="btn btn-sm btn-success" asp-action="Verify" asp-route-id="@d.Id" asp-route-v="true">Verify</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Verify" asp-route-id="@d.Id" asp-route-v="false">Unverify</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

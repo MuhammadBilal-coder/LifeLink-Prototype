@@ -1,0 +1,48 @@
+﻿@model List<LifeLinkPrototype.Models.Donor>
+@{
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Donor Directory</h4>
+        <div class="text-muted">Hospital verification + availability toggle (demo)</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Dashboard">Back</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Donor</th>
+                        <th>Blood</th>
+                        <th>City</th>
+                        <th>Verified</th>
+                        <th>Available</th>
+                        <th class="text-end">Toggle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@d.FullName</td>
+                        <td><span class="badge bg-dark">@d.BloodGroup</span></td>
+                        <td>@d.City</td>
+                        <td>@(d.Verified ? "✅" : "⚠️")</td>
+                        <td>@(d.Available ? "✅" : "❌")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-danger" asp-action="ToggleAvailability" asp-route-id="@d.Id">
+                                Toggle Availability
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

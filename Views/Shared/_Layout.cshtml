@@ -1,0 +1,123 @@
+﻿@{
+    var name = Context.Session.GetString("name") ?? "Demo User";
+    var role = Context.Session.GetString("role") ?? "Guest";
+    string ctrl = (ViewContext.RouteData.Values["controller"]?.ToString() ?? "").ToLower();
+    string act  = (ViewContext.RouteData.Values["action"]?.ToString() ?? "").ToLower();
+
+    bool IsActive(string c)
+        => ctrl == c.ToLower();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head >
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLink • Prototype</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success py-3" >
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Account" asp-action="Login">
+                <span class="bg-white text-danger rounded-3 px-2 py-1 fw-bold">LL</span>
+                <span>LifeLink</span>
+                <span class="badge bg-light text-dark ms-2">Prototype</span>
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <span class="badge bg-light text-dark">Role: @role</span>
+                <span class="text-white small d-none d-md-inline">👤 @name</span>
+                <a class="btn btn-outline-light btn-sm" asp-controller="Account" asp-action="Logout">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN LAYOUT -->
+    <main class="container py-4">
+        <div class="page-shell">
+            <!-- SIDEBAR -->
+            <aside class="glass sidebar">
+                <div class="mb-3">
+                    <div class="brand-badge mb-2">
+                        <span class="pulse-dot"></span>
+                        <span>Live Demo</span>
+                    </div>
+                </div>
+
+                <a class="side-link @(IsActive("patient") ? "active" : "")"
+                   asp-controller="Patient" asp-action="Dashboard">
+                    <i class="bi bi-person-heart"></i> Patient
+                </a>
+
+                <a class="side-link @(IsActive("donor") ? "active" : "")"
+                   asp-controller="Donor" asp-action="Dashboard">
+                    <i class="bi bi-droplet-half"></i> Donor
+                </a>
+
+                <a class="side-link @(IsActive("hospital") ? "active" : "")"
+                   asp-controller="Hospital" asp-action="Dashboard">
+                    <i class="bi bi-hospital"></i> Hospital Admin
+                </a>
+
+                <hr />
+
+                <div class="small text-muted">
+                    High-fidelity prototype<br />
+                    No database (demo)
+                </div>
+            </aside>
+
+            <!-- PAGE CONTENT -->
+            <section>
+                @RenderBody()
+            </section>
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+        <div id="liveToast" class="toast glass">
+            <div class="toast-header bg-transparent border-0">
+                <strong class="me-auto text-danger">
+                    <i class="bi bi-bell"></i> LifeLink
+                </strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Action completed.
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showToast(msg) {
+            const el = document.getElementById('liveToast');
+            el.querySelector('.toast-body').innerText = msg || "Done.";
+            const t = new bootstrap.Toast(el, { delay: 2500 });
+            t.show();
+        }
+    </script>
+
+    @* Toast trigger from controller *@
+    @if (TempData["toast"] != null)
+    {
+        <script>
+            window.addEventListener('load', () => {
+                showToast('@TempData["toast"]');
+            });
+        </script>
+    }
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

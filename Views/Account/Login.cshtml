@@ -1,0 +1,105 @@
+﻿@using LifeLinkPrototype.Models
+@{
+    Layout = "_Layout";
+}
+
+<div class="row g-4 align-items-stretch">
+    <div class="col-lg-6">
+        <div class="glass p-4 h-100">
+            <div class="brand-badge mb-3">
+                <i class="bi bi-shield-lock"></i>
+                <span>Secure Demo Access</span>
+            </div>
+
+            <h2 class="hero-title mb-2">LifeLink — Donor Connect</h2>
+            <p class="subtle mb-4">
+                A clean prototype for Thalassemia blood donor matching, reminders, and verified hospital workflows.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="label">Instant Matching</div>
+                        <div class="value"><i class="bi bi-lightning-charge"></i> Fast</div>
+                        <div class="hint">City + blood group ranking</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="label">Safety</div>
+                        <div class="value"><i class="bi bi-patch-check"></i> Verified</div>
+                        <div class="hint">Hospital approval flow</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="label">Reminders</div>
+                        <div class="value"><i class="bi bi-alarm"></i> Smart</div>
+                        <div class="hint">Next transfusion / follow-up</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="kpi">
+                        <div class="label">Status Tracking</div>
+                        <div class="value"><i class="bi bi-graph-up"></i> Live</div>
+                        <div class="hint">Pending → Approved → Matched</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mt-4 mb-0">
+                <strong>Demo:</strong> This is a UI + flow prototype (no database).
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="glass p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h4 class="fw-bold mb-0">Sign in</h4>
+                    <div class="subtle">Choose role to preview modules</div>
+                </div>
+                <span class="badge bg-light text-dark">Prototype</span>
+            </div>
+
+            <form method="post" onsubmit="showToast('Signed in successfully (demo).')">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input class="form-control" name="fullName" placeholder="e.g., Muhammad Umair" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-ui-checks"></i></span>
+                        <select class="form-select" name="role">
+                            <option value="Patient">Patient</option>
+                            <option value="Donor">Donor</option>
+                            <option value="HospitalAdmin">Hospital Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-brand w-100 py-2">
+                    Continue <i class="bi bi-arrow-right"></i>
+                </button>
+
+                <div class="mt-3 small text-muted">
+                    Tip: Patient → Create Request → Matches, then Hospital Approve, then Donor Accept.
+                </div>
+            </form>
+
+            <hr class="my-4" />
+
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-light text-dark"><i class="bi bi-lock"></i> Session-based</span>
+                <span class="badge bg-light text-dark"><i class="bi bi-lightning"></i> Fast UI</span>
+                <span class="badge bg-light text-dark"><i class="bi bi-award"></i> Clean design</span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+﻿@model List<LifeLinkPrototype.Models.BloodRequest>
+@{
+    Layout = "_Layout";
+    var user = ViewBag.UserName as string ?? "Patient";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Patient Dashboard</h4>
+        <div class="text-muted">Welcome, @user • Track requests & reminders</div>
+    </div>
+    <a class="btn btn-danger" asp-action="CreateRequest">+ Create Blood Request</a>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Next Transfusion Reminder</div>
+                <div class="fs-4 fw-bold">In 12 days</div>
+                <div class="small text-muted">Auto reminders for regular transfusions (demo)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Emergency Hotline</div>
+                <div class="fs-4 fw-bold text-danger">1-Tap Request</div>
+                <div class="small text-muted">Creates a priority request (demo)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="text-muted">Safety</div>
+                <div class="fs-4 fw-bold">Verified Donors</div>
+                <div class="small text-muted">Hospital approval workflow (demo)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">My Requests</h6>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Blood</th>
+                        <th>City</th>
+                        <th>Hospital</th>
+                        <th>Units</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@r.Id</td>
+                        <td><span class="badge bg-dark">@r.BloodGroup</span></td>
+                        <td>@r.City</td>
+                        <td>@r.Hospital</td>
+                        <td>@r.Units</td>
+                        <td>
+                            @if (r.Urgency == "Emergency") { <span class="badge bg-danger">Emergency</span> }
+                            else { <span class="badge bg-secondary">Regular</span> }
+                        </td>
+                        <td>
+                            <span class="badge @(r.Status=="Pending"?"bg-warning text-dark": r.Status=="Approved"?"bg-info text-dark": r.Status=="Matched"?"bg-success":"bg-secondary")">
+                                @r.Status
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Matches" asp-route-id="@r.Id">Find Matches</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="small text-muted">Demo: “Approved/Matched” hospital & donor flows se change hota hai.</div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@model List<LifeLinkPrototype.Models.BloodRequest>
+@{
+    Layout = "_Layout";
+    var user = ViewBag.UserName as string ?? "Hospital Admin";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Hospital Admin Panel</h4>
+        <div class="text-muted">Welcome, @user • Approve requests & manage donors</div>
+    </div>
+    <a class="btn btn-outline-danger" asp-action="Donors">Manage Donors</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Requests Queue</h6>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Blood</th>
+                        <th>City</th>
+                        <th>Hospital</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">#@r.Id</td>
+                        <td>@r.PatientName</td>
+                        <td><span class="badge bg-dark">@r.BloodGroup</span></td>
+                        <td>@r.City</td>
+                        <td>@r.Hospital</td>
+                        <td>
+                            @if (r.Urgency=="Emergency"){<span class="badge bg-danger">Emergency</span>}
+                            else {<span class="badge bg-secondary">Regular</span>}
+                        </td>
+                        <td><span class="badge bg-light text-dark">@r.Status</span></td>
+                        <td class="text-end">
+                            @if (r.Status == "Pending")
+                            {
+                                <a class="btn btn-sm btn-info" asp-action="Approve" asp-route-id="@r.Id">Approve</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="small text-muted">Approve pe request “Approved” ho jati hai (demo verification flow).</div>
+    </div>
+</div>
